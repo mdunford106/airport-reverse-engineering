@@ -1,0 +1,2 @@
+bank0-analysis-only.elf ARM:LE:32:v8
+8012b904_add_pages completed=true

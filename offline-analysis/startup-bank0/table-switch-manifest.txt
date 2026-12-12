@@ -1,0 +1,3 @@
+bank0-analysis-only.elf ARM:LE:32:v8
+80168348_set_cpufuncs completed=true
+8016892c_armv7_setttb completed=true

@@ -1,0 +1,4 @@
+Inspection ranges inferred from neighboring symbols, not symbol sizes:
+bcm53xx_start: 0x80100000–0x801000a4
+start: 0x80100320–0x8010039c
+Ranges may contain literal data; interpret assembly accordingly.

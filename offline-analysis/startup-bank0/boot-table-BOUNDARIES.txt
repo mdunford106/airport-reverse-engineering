@@ -1,0 +1,1 @@
+Inspection range 0x801000a4–0x80100120 inferred from neighboring symbols; not a recorded function size.
