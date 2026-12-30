@@ -132,18 +132,17 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Verified allocation rounding and the mapping-loop page count from
-uvm_pageboot_alloc assembly. Under aligned-cursor, no-overflow, successful
-execution conditions, metadata mapping pages equal ceil((80*N+32*C)/4096).
-Possible allocations inside pmap_growkernel remain uncounted.
+Confirmed the zero-segment target calls panic at 0x8036d198.
+Saved an independent word-by-word inspection of pmap_growkernel at
+0x802b8c08, including candidate calls and PC-relative literal values.
 
-Corrected prior wording: zero segment count branches to 0x8036d194;
-the subsequent signed-LE bypass applies to a negative count.
+Evidence: offline-analysis/reports/pmap-growkernel-inspection.json.
+Literal pools may decode as instructions; this is inspection evidence,
+not a validated control-flow graph or allocation count.
 
-Evidence: offline-analysis/reports/pageboot-rounding-review.json.
-Next: confirm the zero-count target from the saved window, then inspect
-pmap_growkernel (call target 0x802b8c08) and establish whether this metadata
-allocation can trigger it. Keep RAM size, C, and physical reuse conditional.
+Next: review pmap_growkernel's branches and allocation helpers, then
+relate its threshold to the metadata allocation's virtual end.
+Runtime RAM, C, and temporary-table page reuse remain conditional.
 
 Prepared for commit and push; Git output confirms publication.
 <!-- CURRENT-STEP:END -->
