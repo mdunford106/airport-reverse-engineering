@@ -1,0 +1,10 @@
+8016892c mrc p15,0x0,r2,cr0,cr0,0x5
+80168930 cmp r2,#0x0
+80168934 orrlt r0,r0,#0x5b
+80168938 orrge r0,r0,#0x1b
+8016893c mcr p15,0x0,r0,cr2,cr0,0x0
+80168940 cmp r1,#0x0
+80168944 mcrne p15,0x0,r0,cr8,cr7,0x0
+80168948 dsb SY
+8016894c isb SY
+80168950 bx lr

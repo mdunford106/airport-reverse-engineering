@@ -1,0 +1,14 @@
+--- CPU-set initial data ---
+kc_initialised: address=0x81661fb0, size=1, section=11
+  Raw initial value: 0 (0x0)
+kc_last_idx: address=0x81661fb4, size=4, section=11
+  Raw initial value: 0 (0x0)
+kc_bits_early: address=0x816a3760, size=32, section=14
+  Inside verified startup BSS-clear range.
+kc_noted_early: address=0x816a3740, size=32, section=14
+  Inside verified startup BSS-clear range.
+
+--- CPU-set initialization symbols ---
+80224440 size=88 mi_cpu_init
+802f2d74 size=108 kcpuset_create_raw
+802f2de0 size=432 kcpuset_sysinit

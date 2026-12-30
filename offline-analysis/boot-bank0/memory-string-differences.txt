@@ -1,0 +1,72 @@
+--- Candidate string-pointer comparison ---
+
+kcpuset_create +0x10c: 0x8057d178 / 0x8057c9f4
+Identical terminated ASCII strings: True
+bank0: 'kcpuset(9): all early-use entries exhausted; increase KC_SAVE_NITEMS\n'
+
+kcpuset_sysinit +0x198: 0x8057d170 / 0x8057c9ec
+Identical terminated ASCII strings: True
+bank0: 'kcpuset'
+
+pmap_alloc_specials +0x8c: 0x80579be0 / 0x8057947c
+Identical terminated ASCII strings: True
+bank0: 'pmap_alloc_specials: no l2b for 0x%lx'
+
+uvm_init +0xb4: 0x80580bb8 / 0x80580434
+Identical terminated ASCII strings: True
+bank0: 'uvm_init: page size not set'
+
+uvm_page_init +0x340: 0x805814ac / 0x80580d28
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_bootstrap: no memory pre-allocated'
+
+uvm_page_physget +0x294: 0x8058121c / 0x80580a98
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physget: called _after_ bootstrap'
+
+uvm_page_physget +0x298: 0x80581248 / 0x80580ac4
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physget: out of memory!'
+
+uvm_page_physload +0x1dc: 0x805813d0 / 0x80580c4c
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physload: tried to add RAM after vm_mem_init'
+
+uvm_page_physload +0x1e0: 0x80581344 / 0x80580bc0
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physload: unable to load physical memory segment\n'
+
+uvm_page_physload +0x1e4: 0x80581380 / 0x80580bfc
+Identical terminated ASCII strings: True
+bank0: '\t%d segments allocated, ignoring 0x%llx -> 0x%llx\n'
+
+uvm_page_physload +0x1e8: 0x805813b4 / 0x80580c30
+Identical terminated ASCII strings: True
+bank0: '\tincrease VM_PHYSSEG_MAX\n'
+
+uvm_page_physload +0x1ec: 0x80581324 / 0x80580ba0
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physload: start >= end'
+
+uvm_page_physload +0x1f0: 0x80581300 / 0x80580b7c
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physload: bad free list %d'
+
+uvm_page_physload +0x1f4: 0x805812d8 / 0x80580b54
+Identical terminated ASCII strings: True
+bank0: 'uvm_page_physload: page size not set!'
+
+uvm_pageboot_alloc +0x164: 0x80581408 / 0x80580c84
+Identical terminated ASCII strings: True
+bank0: 'uvm_pageboot_alloc: out of virtual space'
+
+uvm_pageboot_alloc +0x168: 0x80581434 / 0x80580cb0
+Identical terminated ASCII strings: True
+bank0: 'uvm_pageboot_alloc: pmap_growkernel() failed'
+
+uvm_pageboot_alloc +0x16c: 0x80581464 / 0x80580ce0
+Identical terminated ASCII strings: True
+bank0: 'uvm_pageboot_alloc: out of memory'
+
+Matching string pairs: 17/17
+Matching text explains pointed-to content, not instruction/data boundaries or whole-function behavioral equivalence.

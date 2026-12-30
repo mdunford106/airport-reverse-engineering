@@ -1,0 +1,31 @@
+801000a4 cpy r12,r1
+801000a8 cpy r1,r0
+801000ac mov r2,#0x4000
+801000b0 mov r3,#0x0
+801000b4 cpy r4,r3
+801000b8 cpy r5,r3
+801000bc cpy r6,r3
+801000c0 cpy r7,r3
+801000c4 cpy r8,r3
+801000c8 cpy r10,r3
+801000cc cpy r11,r3
+801000d0 stmia r1!,{r3,r4,r5,r6,r7,r8,r10,r11}
+801000d4 stmia r1!,{r3,r4,r5,r6,r7,r8,r10,r11}
+801000d8 stmia r1!,{r3,r4,r5,r6,r7,r8,r10,r11}
+801000dc stmia r1!,{r3,r4,r5,r6,r7,r8,r10,r11}
+801000e0 subs r2,r2,#0x80
+801000e4 bne 0x801000d0
+801000e8 cpy r5,r12
+801000ec b 0x80100104
+801000f0 str r2,[r0,r1,lsl #0x2]
+801000f4 add r1,r1,#0x1
+801000f8 add r2,r2,#0x100000
+801000fc subs r3,r3,#0x1
+80100100 bhi 0x801000f0
+80100104 ldmia r5!,{r1,r2,r3,r4}
+80100108 mov r1,r1, lsr #0x14
+8010010c bfc r2,#0x0,#0x14
+80100110 orr r2,r2,r4
+80100114 cmp r3,#0x0
+80100118 bne 0x801000f0
+8010011c bx lr

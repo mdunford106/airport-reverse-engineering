@@ -1,0 +1,228 @@
+{
+  "scope": "17 string-pointer differences in reviewed memory helpers",
+  "method": "Bank0 listed instructions; identical raw PC-relative loads in bank1",
+  "limitation": "Does not establish reachability or whole-function equivalence",
+  "verified_pairs": [
+    {
+      "function": "kcpuset_create",
+      "literal_offset": "0x10c",
+      "bank0_pointer": "0x8057d178",
+      "bank1_pointer": "0x8057c9f4",
+      "text": "kcpuset(9): all early-use entries exhausted; increase KC_SAVE_NITEMS\n",
+      "references": [
+        {
+          "bank0_load": "0x802f3084",
+          "bank1_load": "0x802f2c68"
+        }
+      ]
+    },
+    {
+      "function": "kcpuset_sysinit",
+      "literal_offset": "0x198",
+      "bank0_pointer": "0x8057d170",
+      "bank1_pointer": "0x8057c9ec",
+      "text": "kcpuset",
+      "references": [
+        {
+          "bank0_load": "0x802f2e08",
+          "bank1_load": "0x802f29ec"
+        }
+      ]
+    },
+    {
+      "function": "pmap_alloc_specials",
+      "literal_offset": "0x8c",
+      "bank0_pointer": "0x80579be0",
+      "bank1_pointer": "0x8057947c",
+      "text": "pmap_alloc_specials: no l2b for 0x%lx",
+      "references": [
+        {
+          "bank0_load": "0x802b3958",
+          "bank1_load": "0x802b3544"
+        }
+      ]
+    },
+    {
+      "function": "uvm_init",
+      "literal_offset": "0xb4",
+      "bank0_pointer": "0x80580bb8",
+      "bank1_pointer": "0x80580434",
+      "text": "uvm_init: page size not set",
+      "references": [
+        {
+          "bank0_load": "0x80361a80",
+          "bank1_load": "0x8036167c"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_init",
+      "literal_offset": "0x340",
+      "bank0_pointer": "0x805814ac",
+      "bank1_pointer": "0x80580d28",
+      "text": "uvm_page_bootstrap: no memory pre-allocated",
+      "references": [
+        {
+          "bank0_load": "0x8036d194",
+          "bank1_load": "0x8036cd90"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "literal_offset": "0x294",
+      "bank0_pointer": "0x8058121c",
+      "bank1_pointer": "0x80580a98",
+      "text": "uvm_page_physget: called _after_ bootstrap",
+      "references": [
+        {
+          "bank0_load": "0x8036b7d4",
+          "bank1_load": "0x8036b3d0"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "literal_offset": "0x298",
+      "bank0_pointer": "0x80581248",
+      "bank1_pointer": "0x80580ac4",
+      "text": "uvm_page_physget: out of memory!",
+      "references": [
+        {
+          "bank0_load": "0x8036b7dc",
+          "bank1_load": "0x8036b3d8"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1dc",
+      "bank0_pointer": "0x805813d0",
+      "bank1_pointer": "0x80580c4c",
+      "text": "uvm_page_physload: tried to add RAM after vm_mem_init",
+      "references": [
+        {
+          "bank0_load": "0x8036bd70",
+          "bank1_load": "0x8036b96c"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1e0",
+      "bank0_pointer": "0x80581344",
+      "bank1_pointer": "0x80580bc0",
+      "text": "uvm_page_physload: unable to load physical memory segment\n",
+      "references": [
+        {
+          "bank0_load": "0x8036bd78",
+          "bank1_load": "0x8036b974"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1e4",
+      "bank0_pointer": "0x80581380",
+      "bank1_pointer": "0x80580bfc",
+      "text": "\t%d segments allocated, ignoring 0x%llx -> 0x%llx\n",
+      "references": [
+        {
+          "bank0_load": "0x8036bd90",
+          "bank1_load": "0x8036b98c"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1e8",
+      "bank0_pointer": "0x805813b4",
+      "bank1_pointer": "0x80580c30",
+      "text": "\tincrease VM_PHYSSEG_MAX\n",
+      "references": [
+        {
+          "bank0_load": "0x8036bda4",
+          "bank1_load": "0x8036b9a0"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1ec",
+      "bank0_pointer": "0x80581324",
+      "bank1_pointer": "0x80580ba0",
+      "text": "uvm_page_physload: start >= end",
+      "references": [
+        {
+          "bank0_load": "0x8036bdc8",
+          "bank1_load": "0x8036b9c4"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1f0",
+      "bank0_pointer": "0x80581300",
+      "bank1_pointer": "0x80580b7c",
+      "text": "uvm_page_physload: bad free list %d",
+      "references": [
+        {
+          "bank0_load": "0x8036bdd4",
+          "bank1_load": "0x8036b9d0"
+        }
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "literal_offset": "0x1f4",
+      "bank0_pointer": "0x805812d8",
+      "bank1_pointer": "0x80580b54",
+      "text": "uvm_page_physload: page size not set!",
+      "references": [
+        {
+          "bank0_load": "0x8036bddc",
+          "bank1_load": "0x8036b9d8"
+        }
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "literal_offset": "0x164",
+      "bank0_pointer": "0x80581408",
+      "bank1_pointer": "0x80580c84",
+      "text": "uvm_pageboot_alloc: out of virtual space",
+      "references": [
+        {
+          "bank0_load": "0x8036beec",
+          "bank1_load": "0x8036bae8"
+        }
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "literal_offset": "0x168",
+      "bank0_pointer": "0x80581434",
+      "bank1_pointer": "0x80580cb0",
+      "text": "uvm_pageboot_alloc: pmap_growkernel() failed",
+      "references": [
+        {
+          "bank0_load": "0x8036bf50",
+          "bank1_load": "0x8036bb4c"
+        }
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "literal_offset": "0x16c",
+      "bank0_pointer": "0x80581464",
+      "bank1_pointer": "0x80580ce0",
+      "text": "uvm_pageboot_alloc: out of memory",
+      "references": [
+        {
+          "bank0_load": "0x8036bf58",
+          "bank1_load": "0x8036bb54"
+        }
+      ]
+    }
+  ]
+}
