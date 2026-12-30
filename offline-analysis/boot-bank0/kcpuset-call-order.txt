@@ -1,0 +1,8 @@
+--- Direct ARM BL candidates ---
+Raw-word screening: literal data can resemble instructions.
+Indirect calls are not covered; address order is not execution order.
+0x801fe91c in main -> mi_cpu_init (condition=0xe)
+0x801fe930 in main -> uvm_init (condition=0xe)
+0x801fe934 in main -> kcpuset_sysinit (condition=0xe)
+
+Candidate counts: {'kcpuset_sysinit': 1, 'mi_cpu_init': 1, 'uvm_init': 1}

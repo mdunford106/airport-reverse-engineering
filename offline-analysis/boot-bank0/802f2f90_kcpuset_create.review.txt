@@ -1,0 +1,123 @@
+--- kcpuset_create (c) ---
+
+void kcpuset_create(int *param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  uint uVar3;
+  int iVar4;
+  uint uVar5;
+  byte in_Q;
+
+  if (*pcRam802f308c != '\0') {
+    iVar1 = kcpuset_create_raw(param_2);
+    *param_1 = iVar1;
+    return;
+  }
+  iVar1 = coproc_movefrom_Privileged_only_Thread_and_Process_ID();
+  uVar5 = *(uint *)(iVar1 + 0x158);
+  if ((int)uVar5 < 7) {
+    pic_set_priority(iVar1,7);
+  }
+  iVar1 = iRam802f3094;
+  iVar2 = *piRam802f3090;
+  if (7 < iVar2) {
+                    /* WARNING: Subroutine does not return */
+    panic(uRam802f309c);
+  }
+  *piRam802f3090 = iVar2 + 1;
+  iVar4 = iRam802f3098;
+  *(undefined4 *)(iVar2 * 4 + iVar1) = 0;
+  *(int **)(iVar4 + iVar2 * 4) = param_1;
+  iVar4 = coproc_movefrom_Privileged_only_Thread_and_Process_ID();
+  uVar3 = *(uint *)(iVar4 + 0x158);
+  if (uVar5 != uVar3) {
+    disableIRQinterrupts();
+    *(int *)(iVar4 + 0x164) = *(int *)(iVar4 + 0x164) + 1;
+    pic_do_pending_ints((uint)(byte)(((int)(uVar5 - uVar3) < 0) << 4 | (uVar3 <= uVar5) << 2 |
+                                     SBORROW4(uVar5,uVar3) << 1 | in_Q) << 0x1b,uVar5,0);
+    *(int *)(iVar4 + 0x164) = *(int *)(iVar4 + 0x164) + -1;
+    enableIRQinterrupts();
+    iVar4 = coproc_movefrom_Privileged_only_Thread_and_Process_ID();
+    if ((*(int *)(iVar4 + 0x164) == 0) &&
+       (*(uint *)(iVar4 + 0x17c) >> (*(uint *)(iVar4 + 0x158) & 0xff) != 0)) {
+      dosoftints();
+    }
+  }
+  *param_1 = iVar2 * 4 + iVar1;
+  return;
+}
+
+
+--- kcpuset_create (asm.txt) ---
+802f2f90 cpy r12,sp
+802f2f94 stmdb sp!,{r4,r5,r6,r7,r8,r10,r11,r12,lr,pc}
+802f2f98 ldr r3,[0x802f308c]
+802f2f9c cpy r6,r0
+802f2fa0 ldrb r5,[r3,#0x0]
+802f2fa4 sub r11,r12,#0x4
+802f2fa8 cmp r5,#0x0
+802f2fac cpy r0,r1
+802f2fb0 beq 0x802f2fc0
+802f2fb4 bl 0x802f2d74
+802f2fb8 str r0,[r6,#0x0]
+802f2fbc ldmia sp,{r4,r5,r6,r7,r8,r10,r11,sp,pc}
+802f2fc0 mrc p15,0x0,r0,cr13,cr0,0x4
+802f2fc4 ldr r8,[r0,#0x158]
+802f2fc8 cmp r8,#0x6
+802f2fcc bgt 0x802f2fd8
+802f2fd0 mov r1,#0x7
+802f2fd4 bl 0x802b2054
+802f2fd8 ldr r12,[0x802f3090]
+802f2fdc ldr r0,[r12,#0x0]
+802f2fe0 cmp r0,#0x7
+802f2fe4 bgt 0x802f3084
+802f2fe8 add r3,r0,#0x1
+802f2fec ldr r1,[0x802f3094]
+802f2ff0 str r3,[r12,#0x0]
+802f2ff4 ldr r3,[0x802f3098]
+802f2ff8 mov r2,r0, lsl #0x2
+802f2ffc str r5,[r2,r1]
+802f3000 add r10,r2,r1
+802f3004 str r6,[r3,r0,lsl #0x2]
+802f3008 mrc p15,0x0,r7,cr13,cr0,0x4
+802f300c ldr r3,[r7,#0x158]
+802f3010 cmp r8,r3
+802f3014 beq 0x802f3074
+802f3018 mrs r4,cpsr
+802f301c cpsid i
+802f3020 ldr r3,[r7,#0x164]
+802f3024 add r3,r3,#0x1
+802f3028 str r3,[r7,#0x164]
+802f302c cpy r1,r8
+802f3030 cpy r2,r5
+802f3034 cpy r0,r4
+802f3038 bl 0x802b2144
+802f303c ldr r3,[r7,#0x164]
+802f3040 sub r3,r3,#0x1
+802f3044 str r3,[r7,#0x164]
+802f3048 tst r4,#0x80
+802f304c bne 0x802f3054
+802f3050 cpsie i
+802f3054 mrc p15,0x0,r1,cr13,cr0,0x4
+802f3058 ldr r3,[r1,#0x164]
+802f305c cmp r3,#0x0
+802f3060 bne 0x802f3074
+802f3064 ldr r2,[r1,#0x158]
+802f3068 ldr r3,[r1,#0x17c]
+802f306c movs r3,r3, lsr r2
+802f3070 bne 0x802f307c
+802f3074 str r10,[r6,#0x0]
+802f3078 ldmia sp,{r4,r5,r6,r7,r8,r10,r11,sp,pc}
+802f307c bl 0x8012c980
+802f3080 b 0x802f3074
+802f3084 ldr r0,[0x802f309c]
+802f3088 bl 0x802fa6d0
+
+--- Literal values and symbols ---
+802f308c: 81661fb0  kc_initialised
+802f3090: 81661fb4  kc_last_idx
+802f3094: 816a3760  kc_bits_early
+802f3098: 816a3740  kc_noted_early
+802f309c: 8057d178

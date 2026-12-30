@@ -1,0 +1,4 @@
+bank0-analysis-only.elf ARM:LE:32:v8
+8036ce90_uvm_page_init completed=true
+8036be10_uvm_pageboot_alloc completed=true
+8036b55c_uvm_page_physget completed=true

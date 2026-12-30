@@ -114,3 +114,188 @@ handoff still require investigation.
 ## Startup follow-up
 
 The BSS clearing loop now confirms that `l1pt_found` starts at zero. See [STARTUP.md](STARTUP.md) for evidence, temporary mappings, saved arguments, and the unresolved startup instruction. The early allocation map still assumes sufficient free RAM.
+
+## Physical-memory registration and the temporary table
+
+The reviewed initarm path supplies zero as the optional range count to
+initarm_common. Its free-extent array begins at bootmem_info + 0x18,
+with 20-byte records and a count at +0x314.
+
+At 0x8012b654–0x8012b660, the caller converts each physical start and
+length to 4 KiB page units. At 0x8012b6c8–0x8012b6dc, it passes:
+`uvm_page_physload(start, end, start, end, 0)`.
+Both physical and available bounds therefore cover the entire supplied extent.
+
+uvm_page_physload (0x8036bc18) inserts a 32-byte record into vm_physmem
+(0x816b6564), ordered by physical start. On its successful insertion path,
+instructions 0x8036bcf8–0x8036bd2c store:
+- +0x00: physical start page.
+- +0x04: physical end page, exclusive.
+- +0x08: available start page.
+- +0x0c: available end page, exclusive.
+- +0x10: zero.
+- +0x18: list ID.
+It then increments vm_nphysseg (0x81662bd0).
+
+The routine does not subtract a reservation for the old table. It requires
+page-size initialization, a valid list ID (0 or 1), an increasing range,
+and an acceptable initialization state. At 32 existing segments it prints
+messages and returns without inserting the new segment.
+
+Under the previously documented allocation assumptions, the high free
+extent begins at 0x816d8000. If it ends at or above 0x82000000 and
+registration succeeds, it includes the entire temporary table range
+[0x81ffc000, 0x82000000), or page numbers [0x81ffc, 0x82000).
+
+This establishes conditional inclusion in an available physical-memory
+segment, not measured RAM capacity, an explicit reclamation operation,
+or proof that the four pages are subsequently allocated. Intervening
+startup helpers and later consumers remain relevant to a complete trace.
+
+## Early page consumption and free-list initialization
+
+Reviewed functions:
+- uvm_page_physget: 0x8036b55c.
+- uvm_pageboot_alloc: 0x8036be10.
+- uvm_page_init: 0x8036ce90.
+- uvm_pagefree: 0x8036c9f8.
+
+The physical-page getter updates segment bounds as it consumes pages.
+The lower-edge path at 0x8036b74c–0x8036b77c returns the available-start
+page's physical address and advances both physical and available starts.
+The upper-edge path at 0x8036b64c–0x8036b670 returns the page immediately
+below the available end and decreases both end bounds.
+The fallback at 0x8036b6cc–0x8036b6e8 advances the available start and
+sets the physical start to that new value. Exhausted segments can be
+removed; exhausting the last segment reaches a panic path.
+
+The pageboot allocator's decompiled flow rounds requests to page size,
+obtains physical pages through uvm_page_physget, maps them into kernel
+virtual space, and updates the mappings. Exact total consumption before
+page initialization completes has not been reconstructed.
+
+uvm_page_init allocates metadata before traversing the resulting segments.
+At 0x8036d0bc–0x8036d0d0, unsigned comparisons require:
+`available_start <= page_number < available_end`.
+Only qualifying pages reach the uvm_pagefree call at 0x8036d0f0.
+The descriptor stride is 0x50 bytes.
+
+In uvm_pagefree, assembly at 0x8036cbc0–0x8036cc18 inserts the descriptor
+into the selected global free-list bucket and updates counters.
+Instructions 0x8036cc1c–0x8036cc6c link it into the current CPU's bucket
+and update its count. The operation uses uvm_fpageqlock.
+
+This establishes the conditional path from registered available ranges
+to free lists. It does not prove the temporary table's particular pages
+remain available after all early allocations, nor that they are later
+allocated or overwritten. Installed RAM, intervening consumers, and total
+bootstrap allocation demand remain unresolved.
+
+## Virtual reservations versus physical allocation
+
+uvm_init (0x803619e4) calls uvm_page_init at 0x80361a28 before
+uvm_map_init, uao_init, uvm_km_bootstrap, pmap_init, and the later
+pager/allocator initialization calls. This establishes ordering within
+uvm_init, not the absence of earlier allocations elsewhere in startup.
+
+pmap_bootstrap calls pmap_alloc_specials (0x802b38d8) six times.
+The helper's assembly confirms that it:
+- Reads the current virtual-address cursor.
+- Optionally locates a PTE pointer through existing mapping metadata.
+- Stores the reserved virtual start through its third argument.
+- Advances the cursor by the requested count times 4096.
+
+It does not obtain physical pages, populate new PTEs, or zero the reserved
+memory. Its only explicit call is panic on a failed metadata lookup.
+
+The six reservations correspond to:
+- csrcp, with an existing PTE pointer returned through csrc_pte.
+- cdstp, with an existing PTE pointer returned through cdst_pte.
+- memhook.
+- msgbufaddr (four virtual pages).
+- pmap_kernel_l2ptp_kva.
+- pmap_kernel_l2dtable_kva.
+
+The cursor is virtual_avail; the virtual limit is virtual_end.
+Some reservation sizes depend on arm_cache_prefer_mask and the remaining
+virtual mapping range. These reservations must not be counted as additional
+physical-page allocations merely because the helper is named alloc_specials.
+
+Physical backing may be installed or consumed elsewhere. The remaining
+bootstrap helpers and pre-uvm_init call path still need review before
+claiming a complete physical-allocation total.
+
+## Early CPU sets and post-UVM migration
+
+The reviewed main prefix calls mi_cpu_init at 0x801fe91c.
+It subsequently calls uvm_init at 0x801fe930 and kcpuset_sysinit at
+0x801fe934; these last two instructions are adjacent unconditional calls.
+
+The raw initialized values of kc_initialised (0x81661fb0) and
+kc_last_idx (0x81661fb4) are zero. The 32-byte kc_bits_early and
+kc_noted_early arrays lie within the verified startup BSS-clear range.
+
+When kc_initialised is zero, kcpuset_create (0x802f2f90):
+- Selects one of eight four-byte slots in kc_bits_early.
+- Zeros that slot and records the caller's output-pointer address in
+  kc_noted_early.
+- Returns the static slot address instead of calling kcpuset_create_raw.
+
+The screening of mi_cpu_init found two calls to kcpuset_create.
+This supports static CPU-set storage on the reviewed initial boot path.
+It is not proof that every preceding helper or interrupt path is
+allocation-free, nor an exhaustive proof of all writes to kc_initialised.
+
+After uvm_init returns, kcpuset_sysinit (0x802f2de0):
+- Sets kc_nfields=1 and kc_bitsize=4.
+- Creates kc_cache through pool_cache_init.
+- Calls kcpuset_create_raw(1) for each recorded early set.
+- Copies each early bit word into its replacement object.
+- Updates each saved caller pointer to the replacement.
+- Sets kc_initialised=1 at 0x802f2ee8, then resets kc_last_idx to zero.
+
+Migration stores are visible at 0x802f2eb4–0x802f2ecc. The flag update
+therefore follows replacement creation and pointer migration.
+
+The early slots themselves do not add physical-page allocations to the
+pre-UVM total. Cache creation and replacement-object acquisition belong
+to the later phase; their exact physical backing cost is not established.
+
+## Repeated console initialization and static event counters
+
+consinit_called (0x8059464c) has raw initial value zero.
+initarm calls consinit at 0x8013720c. consinit sets the guard to one at
+0x80137100 before the first console attachment. When the guard is
+nonzero, instructions 0x801370dc–0x801370ec return immediately.
+
+Consequently, on the reviewed path after successful initial attachment
+and without an intervening guard reset, main's later consinit call does
+not repeat the attachment. This does not classify allocations made by
+the first attachment or exhaustively rule out guard writes elsewhere.
+
+evcnt_attach_static (0x802f0b60) operates on the caller-supplied object.
+It stores two string lengths, enters evcnt_lock, and appends the object
+to allevents using link fields at object offsets +8 and +12.
+Instructions 0x802f0b94–0x802f0bb8 establish the list insertion.
+It then exits the lock.
+
+Its direct calls are strlen and mutex operations; there is no direct
+allocation call or replacement-object creation in this routine.
+This finding does not establish that every synchronization slow path
+or every pre-UVM helper is allocation-free.
+
+## Cross-bank screening of ten memory helpers
+
+All ten reviewed helpers have equal symbol sizes across banks but differing
+raw bytes. Word-level screening classifies differences as candidate branches
+to matching symbol names, candidate symbol-address relocations, or candidate
+string pointers. These classifications are heuristic.
+
+All 17 remaining candidate string-pointer pairs reference identical,
+NUL-terminated ASCII strings in their respective dumps. The saved reports
+are memory-bank-comparison.txt, memory-word-differences.txt, and
+memory-string-differences.txt under boot-bank0/.
+
+This supports similarity across banks. Instruction/data boundaries and
+referenced implementations have not been exhaustively compared, so this
+is not a claim of whole-function behavioral equivalence.

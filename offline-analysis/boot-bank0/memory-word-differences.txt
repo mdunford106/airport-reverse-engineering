@@ -1,0 +1,116 @@
+Heuristic screening only. Branch-like words may be data; matching symbol names do not establish equal contents or behavior.
+evcnt_attach_static: {'branch_candidate': 4, 'symbol_address_candidate': 0, 'unexplained': 0}
+kcpuset_create: {'branch_candidate': 3, 'symbol_address_candidate': 0, 'unexplained': 1}
+  +0x10c: 8057d178 / 8057c9f4  unexplained
+kcpuset_sysinit: {'branch_candidate': 3, 'symbol_address_candidate': 0, 'unexplained': 1}
+  +0x198: 8057d170 / 8057c9ec  unexplained
+pmap_alloc_specials: {'branch_candidate': 1, 'symbol_address_candidate': 0, 'unexplained': 1}
+  +0x08c: 80579be0 / 8057947c  unexplained
+uvm_init: {'branch_candidate': 3, 'symbol_address_candidate': 0, 'unexplained': 1}
+  +0x0b4: 80580bb8 / 80580434  unexplained
+uvm_page_init: {'branch_candidate': 4, 'symbol_address_candidate': 0, 'unexplained': 1}
+  +0x340: 805814ac / 80580d28  unexplained
+uvm_page_physget: {'branch_candidate': 5, 'symbol_address_candidate': 0, 'unexplained': 2}
+  +0x294: 8058121c / 80580a98  unexplained
+  +0x298: 80581248 / 80580ac4  unexplained
+uvm_page_physload: {'branch_candidate': 7, 'symbol_address_candidate': 0, 'unexplained': 7}
+  +0x1dc: 805813d0 / 80580c4c  unexplained
+  +0x1e0: 80581344 / 80580bc0  unexplained
+  +0x1e4: 80581380 / 80580bfc  unexplained
+  +0x1e8: 805813b4 / 80580c30  unexplained
+  ... 3 more in saved report
+uvm_pageboot_alloc: {'branch_candidate': 7, 'symbol_address_candidate': 1, 'unexplained': 3}
+  +0x164: 80581408 / 80580c84  unexplained
+  +0x168: 80581434 / 80580cb0  unexplained
+  +0x16c: 80581464 / 80580ce0  unexplained
+uvm_pagefree: {'branch_candidate': 13, 'symbol_address_candidate': 2, 'unexplained': 0}
+
+--- evcnt_attach_static ---
++0x014: eb0762fd / eb0762e4  branch_candidate strlen
++0x020: eb0762fa / eb0762e1  branch_candidate strlen
++0x030: ebfdb604 / ebfdb60b  branch_candidate mutex_enter
++0x060: eafdb604 / eafdb60b  branch_candidate mutex_exit
+
+--- kcpuset_create ---
++0x044: ebfefc1e / ebfefc20  branch_candidate pic_set_priority
++0x0a8: ebfefc41 / ebfefc43  branch_candidate pic_do_pending_ints
++0x0ec: ebf8e63f / ebf8e72b  branch_candidate dosoftints
++0x10c: 8057d178 / 8057c9f4  unexplained
+
+--- kcpuset_sysinit ---
++0x0b0: ebfefc6f / ebfefc71  branch_candidate pic_set_priority
++0x140: ebfefc87 / ebfefc89  branch_candidate pic_do_pending_ints
++0x184: ebf8e685 / ebf8e771  branch_candidate dosoftints
++0x198: 8057d170 / 8057c9ec  unexplained
+
+--- pmap_alloc_specials ---
++0x084: eb011b5b / eb011b59  branch_candidate panic
++0x08c: 80579be0 / 8057947c  unexplained
+
+--- uvm_init ---
++0x02c: eb058864 / eb058845  branch_candidate __aeabi_memset, memset
++0x064: ebfd47c6 / ebfd47c2  branch_candidate pmap_init
++0x0a0: ebfe6311 / ebfe630b  branch_candidate panic
++0x0b4: 80580bb8 / 80580434  unexplained
+
+--- uvm_page_init ---
++0x03c: ebfb1f1e / ebfb1f1f  branch_candidate mutex_init
++0x04c: ebfb1f1a / ebfb1f1b  branch_candidate mutex_init
++0x170: eb055ae8 / eb055ac9  branch_candidate __aeabi_memset, memset
++0x308: ebfe354c / ebfe3546  branch_candidate panic
++0x340: 805814ac / 80580d28  unexplained
+
+--- uvm_page_physget ---
++0x154: eb057c32 / eb057c13  branch_candidate memcpy
++0x1d8: eb057c11 / eb057bf2  branch_candidate memcpy
++0x25c: eb057bf0 / eb057bd1  branch_candidate memcpy
++0x27c: ebfe3bbc / ebfe3bb6  branch_candidate panic
++0x284: ebfe3bba / ebfe3bb4  branch_candidate panic
++0x294: 8058121c / 80580a98  unexplained
++0x298: 80581248 / 80580ac4  unexplained
+
+--- uvm_page_physload ---
++0x15c: ebfe3a55 / ebfe3a4f  branch_candidate panic
++0x164: ebfe394d / ebfe3947  branch_candidate printf
++0x188: ebfe3944 / ebfe393e  branch_candidate printf
++0x198: eafe3940 / eafe393a  branch_candidate printf
++0x1b4: ebfe3a3f / ebfe3a39  branch_candidate panic
++0x1c0: ebfe3a3c / ebfe3a36  branch_candidate panic
++0x1c8: ebfe3a3a / ebfe3a34  branch_candidate panic
++0x1dc: 805813d0 / 80580c4c  unexplained
++0x1e0: 80581344 / 80580bc0  unexplained
++0x1e4: 80581380 / 80580bfc  unexplained
++0x1e8: 805813b4 / 80580c30  unexplained
++0x1ec: 80581324 / 80580ba0  unexplained
++0x1f0: 80581300 / 80580b7c  unexplained
++0x1f4: 805812d8 / 80580b54  unexplained
+
+--- uvm_pageboot_alloc ---
++0x0b8: ebfd2b56 / ebfd2b52  branch_candidate pmap_kenter_pa
++0x0cc: ebfd20bb / ebfd20b7  branch_candidate pmap_update
++0x0e0: ebfe39f6 / ebfe39f0  branch_candidate panic
++0x0f4: ebfd1c0f / ebfd1c0b  branch_candidate pmap_virtual_space
++0x130: ebfd3330 / ebfd332c  branch_candidate pmap_growkernel
++0x144: ebfe39dd / ebfe39d7  branch_candidate panic
++0x14c: ebfe39db / ebfe39d5  branch_candidate panic
++0x160: 80545768 / 805452d8  symbol_address_candidate kernel_pmap_ptr
++0x164: 80581408 / 80580c84  unexplained
++0x168: 80581434 / 80580cb0  unexplained
++0x16c: 80581464 / 80580ce0  unexplained
+
+--- uvm_pagefree ---
++0x034: eb057219 / eb0571fa  branch_candidate rb_tree_remove_node
++0x0fc: eb0571e7 / eb0571c8  branch_candidate rb_tree_remove_node
++0x1c4: ebfb1f49 / ebfb1f4a  branch_candidate mutex_spin_enter, mutex_vector_enter
++0x294: eafb1f6c / eafb1f6d  branch_candidate mutex_spin_exit, mutex_vector_exit
++0x2ac: eb05704e / eb05702f  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x2f0: ebfb6725 / ebfb6726  branch_candidate wakeup
++0x314: eb057034 / eb057015  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x334: eb05702c / eb05700d  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x350: eb057025 / eb057006  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x368: eb05701f / eb057000  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x378: eb05701b / eb056ffc  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x384: eb057018 / eb056ff9  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x3a0: eb057011 / eb056ff2  branch_candidate _atomic_dec_32, _atomic_dec_ptr, _atomic_dec_uint, _atomic_dec_ulong, atomic_dec_32, atomic_dec_ptr, atomic_dec_uint, atomic_dec_ulong
++0x3c8: 8054c2fc / 8054be6c  symbol_address_candidate uvm_vnodeops
++0x3cc: 8054b0cc / 8054ac3c  symbol_address_candidate aobj_pager

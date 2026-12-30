@@ -1,0 +1,44 @@
+--- Existing bank comparison: reviewed memory helpers ---
+Raw-byte equality is evidence, not proof of behavioral equivalence.
+Different bytes can reflect relocated calls or literal addresses.
+
+pmap_alloc_specials
+  bank0: 0x802b38d8 (144 bytes)
+  bank1: 0x802b34c4 (144 bytes)
+  status: different_bytes
+evcnt_attach_static
+  bank0: 0x802f0b60 (108 bytes)
+  bank1: 0x802f0744 (108 bytes)
+  status: different_bytes
+kcpuset_sysinit
+  bank0: 0x802f2de0 (432 bytes)
+  bank1: 0x802f29c4 (432 bytes)
+  status: different_bytes
+kcpuset_create
+  bank0: 0x802f2f90 (272 bytes)
+  bank1: 0x802f2b74 (272 bytes)
+  status: different_bytes
+uvm_init
+  bank0: 0x803619e4 (184 bytes)
+  bank1: 0x803615e0 (184 bytes)
+  status: different_bytes
+uvm_page_physget
+  bank0: 0x8036b55c (668 bytes)
+  bank1: 0x8036b158 (668 bytes)
+  status: different_bytes
+uvm_page_physload
+  bank0: 0x8036bc18 (504 bytes)
+  bank1: 0x8036b814 (504 bytes)
+  status: different_bytes
+uvm_pageboot_alloc
+  bank0: 0x8036be10 (368 bytes)
+  bank1: 0x8036ba0c (368 bytes)
+  status: different_bytes
+uvm_pagefree
+  bank0: 0x8036c9f8 (1020 bytes)
+  bank1: 0x8036c5f4 (1020 bytes)
+  status: different_bytes
+uvm_page_init
+  bank0: 0x8036ce90 (836 bytes)
+  bank1: 0x8036ca8c (836 bytes)
+  status: different_bytes

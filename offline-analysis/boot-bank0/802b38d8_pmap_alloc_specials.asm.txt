@@ -1,0 +1,34 @@
+802b38d8 cpy r12,sp
+802b38dc stmdb sp!,{r4,r5,r6,r11,r12,lr,pc}
+802b38e0 sub r11,r12,#0x4
+802b38e4 sub sp,sp,#0x4
+802b38e8 subs r5,r3,#0x0
+802b38ec cpy r4,r1
+802b38f0 cpy r6,r2
+802b38f4 ldr r1,[r0,#0x0]
+802b38f8 beq 0x802b3944
+802b38fc mov lr,r1, lsr #0x14
+802b3900 mov r3,lr, lsr #0x4
+802b3904 ldr r2,[0x802b3960]
+802b3908 mov r3,r3, lsl #0x2
+802b390c add r3,r3,r2
+802b3910 ldr r12,[r3,#0x44]
+802b3914 cmp r12,#0x0
+802b3918 beq 0x802b3958
+802b391c and r2,lr,#0xf
+802b3920 mov r3,r2, lsl #0x4
+802b3924 sub r3,r3,r2, lsl #0x2
+802b3928 add r3,r3,r12
+802b392c ldr r2,[r3,#0x4]
+802b3930 cmp r2,#0x0
+802b3934 andne r3,r1,#0xff000
+802b3938 addne r3,r2,r3, lsr #0xa
+802b393c strne r3,[r5,#0x0]
+802b3940 beq 0x802b3958
+802b3944 mov r3,r4, lsl #0xc
+802b3948 add r3,r1,r3
+802b394c str r1,[r6,#0x0]
+802b3950 str r3,[r0,#0x0]
+802b3954 ldmib sp,{r4,r5,r6,r11,sp,pc}
+802b3958 ldr r0,[0x802b3964]
+802b395c bl 0x802fa6d0

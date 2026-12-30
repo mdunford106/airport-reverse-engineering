@@ -1,0 +1,188 @@
+--- Page initialization: allocation and free-call windows ---
+...
+8036cf28 ldr r2,[0x8036d1b4]
+8036cf2c mov r3,r3, lsl #0xc
+8036cf30 umull r12,r1,r2,r3
+8036cf34 mov r8,r1, lsr #0xb
+8036cf38 mov r3,r8, lsl #0x2
+8036cf3c add r3,r3,r8
+8036cf40 ldr r0,[0x8036d1b8]
+8036cf44 ldr r1,[0x8036d1b8]
+8036cf48 ldr r4,[r0,#0x1c]
+8036cf4c ldr r6,[0x8036d1a0]
+8036cf50 cmp r4,#0x0
+8036cf54 addeq r4,r4,#0x1
+8036cf58 streq r4,[r0,#0x1c]
+8036cf5c mov r0,r4, lsl #0x1
+8036cf60 add r0,r0,r3
+8036cf64 sub r3,r4,#0x1
+8036cf68 str r3,[r1,#0x20]
+8036cf6c mov r0,r0, lsl #0x4
+8036cf70 bl 0x8036be10
+8036cf74 mov r2,r4, lsl #0x5
+8036cf78 mov r3,r4, lsl #0x4
+8036cf7c cpy r5,r0
+8036cf80 add r7,r0,r3
+8036cf84 add r9,r0,r2
+8036cf88 mov r4,#0x0
+8036cf8c ldr r3,[0x8036d1b8]
+8036cf90 cpy r0,r6
+8036cf94 ldr r2,[r3,#0x1c]
+8036cf98 mul r3,r2,r4
+8036cf9c mov r3,r3, lsl #0x3
+8036cfa0 add r3,r5,r3
+...
+8036d0a8 add r2,r2,r4
+8036d0ac str r7,[r2,#0x48]
+8036d0b0 ldr r3,[r5,#0x8]
+8036d0b4 add r3,r3,r4
+8036d0b8 str r7,[r3,#0x4c]
+8036d0bc ldr r2,[r5,#0x0]
+8036d0c0 cmp r1,r2
+8036d0c4 bcc 0x8036d05c
+8036d0c8 ldr r3,[r5,#0x4]
+8036d0cc cmp r1,r3
+8036d0d0 bcs 0x8036d05c
+8036d0d4 ldr r12,[0x8036d1b8]
+8036d0d8 ldr r0,[r5,#0x8]
+8036d0dc ldr r3,[r12,#0xc]
+8036d0e0 add r0,r4,r0
+8036d0e4 add r3,r3,#0x1
+8036d0e8 str r3,[r12,#0xc]
+8036d0ec add r8,r8,#0x1
+8036d0f0 bl 0x8036c9f8
+8036d0f4 cmp r10,r8
+8036d0f8 add r4,r4,#0x50
+8036d0fc bne 0x8036d06c
+8036d100 ldr r0,[0x8036d1ac]
+8036d104 ldr r1,[r11,#-0x30]
+8036d108 ldr r3,[r0,#0x0]
+8036d10c add r1,r1,#0x1
+8036d110 cmp r3,r1
+8036d114 str r1,[r11,#-0x30]
+8036d118 add r5,r5,#0x20
+8036d11c bgt 0x8036d020
+8036d120 ldr r2,[0x8036d1c0]
+
+--- Physical-page getter: first 85 instructions ---
+8036b55c cpy r12,sp
+8036b560 stmdb sp!,{r4,r5,r6,r7,r8,r11,r12,lr,pc}
+8036b564 ldr r6,[0x8036b7e4]
+8036b568 sub r11,r12,#0x4
+8036b56c sub sp,sp,#0x4
+8036b570 mov r4,#0x0
+8036b574 cpy r7,r0
+8036b578 cpy r5,r4
+8036b57c cpy r8,r6
+8036b580 ldr r12,[r6,#0x0]
+8036b584 cmp r4,r12
+8036b588 blt 0x8036b5f4
+8036b58c cmp r12,#0x0
+8036b590 ble 0x8036b5d8
+8036b594 ldr r0,[0x8036b7e8]
+8036b598 ldr r1,[r0,#0x8]
+8036b59c ldr r3,[r0,#0xc]
+8036b5a0 cmp r3,r1
+8036b5a4 bhi 0x8036b6c4
+8036b5a8 add r2,r0,#0x20
+8036b5ac mov r4,#0x0
+8036b5b0 b 0x8036b5cc
+8036b5b4 ldr r1,[r2,#0x8]
+8036b5b8 ldr r3,[r2,#0xc]
+8036b5bc cpy lr,r2
+8036b5c0 cmp r1,r3
+8036b5c4 add r2,r2,#0x20
+8036b5c8 bcc 0x8036b6cc
+8036b5cc add r4,r4,#0x1
+8036b5d0 cmp r12,r4
+8036b5d4 bne 0x8036b5b4
+8036b5d8 add r5,r5,#0x1
+8036b5dc cmp r5,#0x1
+8036b5e0 bgt 0x8036b7cc
+8036b5e4 ldr r12,[r6,#0x0]
+8036b5e8 mov r4,#0x0
+8036b5ec cmp r4,r12
+8036b5f0 bge 0x8036b58c
+8036b5f4 ldr r3,[0x8036b7ec]
+8036b5f8 ldrb r2,[r3,#0x8]
+8036b5fc cmp r2,#0x0
+8036b600 bne 0x8036b7d4
+8036b604 ldr r0,[0x8036b7e8]
+8036b608 mov lr,r4, lsl #0x5
+8036b60c add r12,lr,r0
+8036b610 ldr r3,[r12,#0x18]
+8036b614 cmp r3,r5
+8036b618 beq 0x8036b624
+8036b61c add r4,r4,#0x1
+8036b620 b 0x8036b580
+8036b624 ldr r1,[r12,#0x8]
+8036b628 ldr r3,[lr,r0]
+8036b62c cmp r1,r3
+8036b630 ldrne r2,[r12,#0xc]
+8036b634 beq 0x8036b74c
+8036b638 ldr r3,[r12,#0x4]
+8036b63c cmp r2,r3
+8036b640 bne 0x8036b61c
+8036b644 cmp r1,r2
+8036b648 bcs 0x8036b61c
+8036b64c sub r3,r2,#0x1
+8036b650 mov r3,r3, lsl #0xc
+8036b654 str r3,[r7,#0x0]
+8036b658 ldr r2,[r12,#0xc]
+8036b65c ldmia r12,{r1,r3}
+8036b660 sub r2,r2,#0x1
+8036b664 sub r3,r3,#0x1
+8036b668 cmp r2,r1
+8036b66c str r3,[r12,#0x4]
+8036b670 str r2,[r12,#0xc]
+8036b674 bne 0x8036b6f0
+8036b678 ldr r3,[r6,#0x0]
+8036b67c cmp r3,#0x1
+8036b680 beq 0x8036b7dc
+8036b684 sub r6,r3,#0x1
+8036b688 ldr r3,[0x8036b7e4]
+8036b68c cmp r4,r6
+8036b690 str r6,[r3,#0x0]
+8036b694 bge 0x8036b6f0
+8036b698 add r3,lr,#0x20
+8036b69c add r5,r3,r0
+8036b6a0 sub r0,r5,#0x20
+8036b6a4 cpy r1,r5
+8036b6a8 add r4,r4,#0x1
+8036b6ac mov r2,#0x20
+
+--- 8036ce90_uvm_page_init: literal values ---
+8036d19c: 816aa800  boot_cpu.9422
+8036d1a0: 816b6494  uvm
+8036d1a4: 816b6358  uvm_pageqlock
+8036d1a8: 816b653c  uvm_fpageqlock
+8036d1ac: 81662bd0  vm_nphysseg
+8036d1b0: 816b6568
+8036d1b4: 7d8c42b3
+8036d1b8: 816b635c  uvmexp
+8036d1bc: 816b656c
+8036d1c0: 816aa868  virtual_space_start
+8036d1c4: 816aa86c  virtual_space_end
+8036d1c8: 81662bd8  vm_page_reserve_kernel
+8036d1cc: 81662bd4  vm_page_zero_enable
+8036d1d0: 805814ac
+
+--- 8036be10_uvm_pageboot_alloc: literal values ---
+8036bf60: 81662bdc  initialized.9517
+8036bf64: 816aa868  virtual_space_start
+8036bf68: 816aa86c  virtual_space_end
+8036bf6c: 816b654c  uvm_maxkaddr
+8036bf70: 80545768  kernel_pmap_ptr
+8036bf74: 80581408
+8036bf78: 80581434
+8036bf7c: 80581464
+
+--- 8036b55c_uvm_page_physget: literal values ---
+8036b7e4: 81662bd0  vm_nphysseg
+8036b7e8: 816b6564  vm_physmem
+8036b7ec: 816b6494  uvm
+8036b7f0: 8058121c
+8036b7f4: 80581248
+
+--- Page-free routine ---
+8036c9f8 size=1020 uvm_pagefree
