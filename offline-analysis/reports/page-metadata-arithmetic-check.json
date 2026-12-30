@@ -1,0 +1,89 @@
+{
+  "kernel_sha256": "88204bdeaef30658c7e50d32d9dfc70e88c434940a56afdcdbace8e998f558bd",
+  "literal_address": "0x8036d1b4",
+  "multiplier": "0x7d8c42b3",
+  "right_shift": 43,
+  "tested_input_pages_inclusive": [
+    0,
+    65536
+  ],
+  "cases_tested": 65537,
+  "mismatches": [],
+  "verified_arithmetic_identity_in_tested_domain": "(((P + 1) * 4096) * 0x7d8c42b3) >> 43 == floor(((P + 1) * 4096) / 4176)",
+  "candidate_allocation_request": "80 * descriptor_count + 32 * effective_color_count",
+  "limitations": [
+    "Arithmetic verification does not establish the provenance of P.",
+    "The saved assembly window still requires data-flow review.",
+    "The input domain is hypothetical; installed RAM is not measured.",
+    "Cache-color count and actual physical-page consumption remain unresolved.",
+    "No firmware was executed."
+  ],
+  "examples": [
+    {
+      "hypothetical_input_pages": 0,
+      "descriptor_count": 0,
+      "descriptor_bytes": 0
+    },
+    {
+      "hypothetical_input_pages": 256,
+      "descriptor_count": 252,
+      "descriptor_bytes": 20160
+    },
+    {
+      "hypothetical_input_pages": 8192,
+      "descriptor_count": 8036,
+      "descriptor_bytes": 642880
+    },
+    {
+      "hypothetical_input_pages": 32768,
+      "descriptor_count": 32141,
+      "descriptor_bytes": 2571280
+    },
+    {
+      "hypothetical_input_pages": 65536,
+      "descriptor_count": 64281,
+      "descriptor_bytes": 5142480
+    }
+  ],
+  "assembly_window": [
+    "8036cef0 movle r8,#0x0",
+    "8036cef4 cpyle r3,r8",
+    "8036cef8 ble 0x8036cf40",
+    "8036cefc mov r12,#0x0",
+    "8036cf00 ldr r1,[0x8036d1b0]",
+    "8036cf04 cpy r0,r12",
+    "8036cf08 ldmda r1,{r2,r3}",
+    "8036cf0c add r0,r0,#0x1",
+    "8036cf10 rsb r3,r2,r3",
+    "8036cf14 cmp lr,r0",
+    "8036cf18 add r12,r12,r3",
+    "8036cf1c add r1,r1,#0x20",
+    "8036cf20 bne 0x8036cf08",
+    "8036cf24 add r3,r12,#0x1",
+    "8036cf28 ldr r2,[0x8036d1b4]",
+    "8036cf2c mov r3,r3, lsl #0xc",
+    "8036cf30 umull r12,r1,r2,r3",
+    "8036cf34 mov r8,r1, lsr #0xb",
+    "8036cf38 mov r3,r8, lsl #0x2",
+    "8036cf3c add r3,r3,r8",
+    "8036cf40 ldr r0,[0x8036d1b8]",
+    "8036cf44 ldr r1,[0x8036d1b8]",
+    "8036cf48 ldr r4,[r0,#0x1c]",
+    "8036cf4c ldr r6,[0x8036d1a0]",
+    "8036cf50 cmp r4,#0x0",
+    "8036cf54 addeq r4,r4,#0x1",
+    "8036cf58 streq r4,[r0,#0x1c]",
+    "8036cf5c mov r0,r4, lsl #0x1",
+    "8036cf60 add r0,r0,r3",
+    "8036cf64 sub r3,r4,#0x1",
+    "8036cf68 str r3,[r1,#0x20]",
+    "8036cf6c mov r0,r0, lsl #0x4",
+    "8036cf70 bl 0x8036be10",
+    "8036cf74 mov r2,r4, lsl #0x5",
+    "8036cf78 mov r3,r4, lsl #0x4",
+    "8036cf7c cpy r5,r0",
+    "8036cf80 add r7,r0,r3",
+    "8036cf84 add r9,r0,r2",
+    "8036cf88 mov r4,#0x0"
+  ]
+}

@@ -132,11 +132,19 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Completed and documented the bounded comparison of ten memory helpers: 70 differing words comprise 50 branch references, 17 identical-string references, and three named-symbol references.
+Checked the page-metadata multiplier against the original bank0 kernel.
+For all 65,537 hypothetical page counts P from 0 through 65,536,
+the multiply-and-shift expression equals floor(((P + 1) * 4096) / 4176).
+The numerator does not overflow 32 bits in this tested domain.
 
-See BOOT-MEMORY.md, 'Validated cross-bank reference differences', and the three memory-*-reference-check.json reports. This is not proof of whole-function equivalence or actual old-table reuse.
+Evidence: offline-analysis/reports/page-metadata-arithmetic-check.json.
+This verifies arithmetic only, not the provenance of P or installed RAM.
+The candidate byte request is 80*N + 32*C; cache-color count remains unknown.
 
-Next recommended investigation: reconstruct the page-metadata allocation-size formula in uvm_page_init using the existing exports and literal 0x7d8c42b3. Build a conditional model only after verifying the arithmetic; do not assume installed RAM or cache-color count.
+Next: review the saved assembly window and earlier summation to establish
+the meaning of P, then trace request rounding in uvm_pageboot_alloc.
+Preserve conditional conclusions about temporary-table page reuse.
 
-Last confirmed pushed checkpoint before this step: 30cc4cd. This script commits and attempts to push its documentation update. Confirm delivery from Git output; no post-push edits are made.
+This checkpoint is prepared for commit and push to Develop.
+Use Git status and remote history to confirm publication.
 <!-- CURRENT-STEP:END -->
