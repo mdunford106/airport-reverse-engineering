@@ -329,3 +329,24 @@ runtime state, and reachability may still matter.
 
 This completes the bounded comparison of these ten helpers. The complete
 boot-memory lifecycle and actual reuse of temporary-table pages remain open.
+
+## Page-metadata sizing: segment spans and allocation request
+
+For the positive-segment path, `uvm_page_init` sums physical segment
+spans: `P = sum(end - start)`. The loop uses the start/end fields of
+32-byte `vm_physmem` records, rather than their available-page bounds.
+
+It computes `N` using the multiplier described in
+`reports/page-metadata-arithmetic-check.json`. Over the tested domain,
+this equals `floor(((P + 1) * 4096) / 4176)`.
+
+The value `C` comes from `uvmexp+0x1c`; zero is replaced with one.
+The request to `uvm_pageboot_alloc` is `80*N + 32*C` bytes, subject to
+32-bit arithmetic. The subsequent code prepares `allocation_base + 32*C`.
+
+The no-segment branch bypasses the multiplier and must be treated
+separately. This finding does not establish C's runtime value, allocator
+rounding, actual physical-page consumption, or temporary-table page reuse.
+
+Evidence and the allocation-helper listing are saved in
+`reports/page-metadata-dataflow-review.json`.

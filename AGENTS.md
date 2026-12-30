@@ -132,19 +132,19 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Checked the page-metadata multiplier against the original bank0 kernel.
-For all 65,537 hypothetical page counts P from 0 through 65,536,
-the multiply-and-shift expression equals floor(((P + 1) * 4096) / 4176).
-The numerator does not overflow 32 bits in this tested domain.
+Recorded page-metadata sizing data flow in BOOT-MEMORY.md.
+On the positive-segment path, P sums segment end-minus-start values.
+The request is 80*N + 32*C; C comes from uvmexp+0x1c, with zero
+replaced by one. Preserve the separate no-segment branch.
 
-Evidence: offline-analysis/reports/page-metadata-arithmetic-check.json.
-This verifies arithmetic only, not the provenance of P or installed RAM.
-The candidate byte request is 80*N + 32*C; cache-color count remains unknown.
+Evidence: offline-analysis/reports/page-metadata-dataflow-review.json.
+This includes the initialization prefix and full existing
+uvm_pageboot_alloc assembly listing.
 
-Next: review the saved assembly window and earlier summation to establish
-the meaning of P, then trace request rounding in uvm_pageboot_alloc.
-Preserve conditional conclusions about temporary-table page reuse.
+Next: review uvm_pageboot_alloc rounding, its physical-page getter loop,
+and whether the rounded request determines the number of pages consumed.
+Keep runtime RAM, C, and temporary-table reuse conditional.
 
 This checkpoint is prepared for commit and push to Develop.
-Use Git status and remote history to confirm publication.
+Confirm publication using Git output.
 <!-- CURRENT-STEP:END -->
