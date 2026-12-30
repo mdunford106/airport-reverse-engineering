@@ -132,11 +132,13 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Verified 50 differing branch words against bank0 instruction listings. Corresponding bank1 words retain branch type and condition and resolve to matching target symbols. Callee equivalence and reachability remain unproven.
+Verified three symbol-address differences through corresponding PC-relative loads and matching target symbol names.
 
-Evidence: `offline-analysis/reports/memory-branch-reference-check.json`.
+Evidence: `offline-analysis/reports/memory-symbol-reference-check.json`.
 
-Previous checkpoint 14941b5 confirmed pushed. Next: inspect the three remaining symbol-address candidates, then summarize the bounded comparison.
+The reviewed differences now comprise 50 branch references, 17 matching-string references, and three symbol-address references. Target contents, callee behavior, and reachability are not proved equivalent.
 
-This script commits and attempts to push this step. Confirm success from Git output; no post-push edits are made.
+Next: consolidate the bounded cross-bank result in BOOT-MEMORY.md and choose the next research objective. Last confirmed pushed checkpoint before this step: c88145b.
+
+This script commits and attempts to push; confirm delivery from Git output. No post-push edits are made.
 <!-- CURRENT-STEP:END -->

@@ -1,0 +1,59 @@
+{
+  "verified_count": 3,
+  "limitation": "Matching references do not establish equal target contents or behavior.",
+  "references": [
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0x160",
+      "bank0_pointer": "0x80545768",
+      "bank1_pointer": "0x805452d8",
+      "matching_symbols": [
+        "kernel_pmap_ptr"
+      ],
+      "references": [
+        {
+          "bank0_load": "0x8036bed4",
+          "bank1_load": "0x8036bad0"
+        }
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x3c8",
+      "bank0_pointer": "0x8054c2fc",
+      "bank1_pointer": "0x8054be6c",
+      "matching_symbols": [
+        "uvm_vnodeops"
+      ],
+      "references": [
+        {
+          "bank0_load": "0x8036ca34",
+          "bank1_load": "0x8036c630"
+        },
+        {
+          "bank0_load": "0x8036cafc",
+          "bank1_load": "0x8036c6f8"
+        }
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x3cc",
+      "bank0_pointer": "0x8054b0cc",
+      "bank1_pointer": "0x8054ac3c",
+      "matching_symbols": [
+        "aobj_pager"
+      ],
+      "references": [
+        {
+          "bank0_load": "0x8036ca44",
+          "bank1_load": "0x8036c640"
+        },
+        {
+          "bank0_load": "0x8036cb0c",
+          "bank1_load": "0x8036c708"
+        }
+      ]
+    }
+  ]
+}
