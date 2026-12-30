@@ -132,11 +132,11 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Verified all 17 string-pointer differences are referenced by PC-relative word loads present in the bank0 instruction listings and identical at corresponding bank1 offsets. Pointed-to strings match.
+Verified 50 differing branch words against bank0 instruction listings. Corresponding bank1 words retain branch type and condition and resolve to matching target symbols. Callee equivalence and reachability remain unproven.
 
-Evidence: `offline-analysis/reports/memory-string-reference-check.json`.
+Evidence: `offline-analysis/reports/memory-branch-reference-check.json`.
 
-This verifies literal-reference correspondence, not reachability or whole-function equivalence. Next: validate the candidate branch relocations against existing instruction listings.
+Previous checkpoint 14941b5 confirmed pushed. Next: inspect the three remaining symbol-address candidates, then summarize the bounded comparison.
 
-This step is being committed and pushed by the accompanying script. Check Git output/status to confirm delivery; do not infer push success from this note. No post-push file edits are made.
+This script commits and attempts to push this step. Confirm success from Git output; no post-push edits are made.
 <!-- CURRENT-STEP:END -->

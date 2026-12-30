@@ -1,0 +1,617 @@
+{
+  "verified_count": 50,
+  "scope": "Differing branch words in ten reviewed memory helpers",
+  "limitation": "Target names match; callee equivalence and reachability are not proved.",
+  "branches": [
+    {
+      "function": "evcnt_attach_static",
+      "offset": "0x14",
+      "bank0_instruction": "802f0b74 bl 0x804c9770",
+      "bank1_word": "0xeb0762e4",
+      "bank0_target": "0x804c9770",
+      "bank1_target": "0x804c92f0",
+      "matching_symbols": [
+        "strlen"
+      ]
+    },
+    {
+      "function": "evcnt_attach_static",
+      "offset": "0x20",
+      "bank0_instruction": "802f0b80 bl 0x804c9770",
+      "bank1_word": "0xeb0762e1",
+      "bank0_target": "0x804c9770",
+      "bank1_target": "0x804c92f0",
+      "matching_symbols": [
+        "strlen"
+      ]
+    },
+    {
+      "function": "evcnt_attach_static",
+      "offset": "0x30",
+      "bank0_instruction": "802f0b90 bl 0x8025e3a8",
+      "bank1_word": "0xebfdb60b",
+      "bank0_target": "0x8025e3a8",
+      "bank1_target": "0x8025dfa8",
+      "matching_symbols": [
+        "mutex_enter"
+      ]
+    },
+    {
+      "function": "evcnt_attach_static",
+      "offset": "0x60",
+      "bank0_instruction": "802f0bc0 b 0x8025e3d8",
+      "bank1_word": "0xeafdb60b",
+      "bank0_target": "0x8025e3d8",
+      "bank1_target": "0x8025dfd8",
+      "matching_symbols": [
+        "mutex_exit"
+      ]
+    },
+    {
+      "function": "kcpuset_create",
+      "offset": "0x44",
+      "bank0_instruction": "802f2fd4 bl 0x802b2054",
+      "bank1_word": "0xebfefc20",
+      "bank0_target": "0x802b2054",
+      "bank1_target": "0x802b1c40",
+      "matching_symbols": [
+        "pic_set_priority"
+      ]
+    },
+    {
+      "function": "kcpuset_create",
+      "offset": "0xa8",
+      "bank0_instruction": "802f3038 bl 0x802b2144",
+      "bank1_word": "0xebfefc43",
+      "bank0_target": "0x802b2144",
+      "bank1_target": "0x802b1d30",
+      "matching_symbols": [
+        "pic_do_pending_ints"
+      ]
+    },
+    {
+      "function": "kcpuset_create",
+      "offset": "0xec",
+      "bank0_instruction": "802f307c bl 0x8012c980",
+      "bank1_word": "0xebf8e72b",
+      "bank0_target": "0x8012c980",
+      "bank1_target": "0x8012c914",
+      "matching_symbols": [
+        "dosoftints"
+      ]
+    },
+    {
+      "function": "kcpuset_sysinit",
+      "offset": "0xb0",
+      "bank0_instruction": "802f2e90 bl 0x802b2054",
+      "bank1_word": "0xebfefc71",
+      "bank0_target": "0x802b2054",
+      "bank1_target": "0x802b1c40",
+      "matching_symbols": [
+        "pic_set_priority"
+      ]
+    },
+    {
+      "function": "kcpuset_sysinit",
+      "offset": "0x140",
+      "bank0_instruction": "802f2f20 bl 0x802b2144",
+      "bank1_word": "0xebfefc89",
+      "bank0_target": "0x802b2144",
+      "bank1_target": "0x802b1d30",
+      "matching_symbols": [
+        "pic_do_pending_ints"
+      ]
+    },
+    {
+      "function": "kcpuset_sysinit",
+      "offset": "0x184",
+      "bank0_instruction": "802f2f64 bl 0x8012c980",
+      "bank1_word": "0xebf8e771",
+      "bank0_target": "0x8012c980",
+      "bank1_target": "0x8012c914",
+      "matching_symbols": [
+        "dosoftints"
+      ]
+    },
+    {
+      "function": "pmap_alloc_specials",
+      "offset": "0x84",
+      "bank0_instruction": "802b395c bl 0x802fa6d0",
+      "bank1_word": "0xeb011b59",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_init",
+      "offset": "0x2c",
+      "bank0_instruction": "80361a10 bl 0x804c3ba8",
+      "bank1_word": "0xeb058845",
+      "bank0_target": "0x804c3ba8",
+      "bank1_target": "0x804c3728",
+      "matching_symbols": [
+        "__aeabi_memset",
+        "memset"
+      ]
+    },
+    {
+      "function": "uvm_init",
+      "offset": "0x64",
+      "bank0_instruction": "80361a48 bl 0x802b3968",
+      "bank1_word": "0xebfd47c2",
+      "bank0_target": "0x802b3968",
+      "bank1_target": "0x802b3554",
+      "matching_symbols": [
+        "pmap_init"
+      ]
+    },
+    {
+      "function": "uvm_init",
+      "offset": "0xa0",
+      "bank0_instruction": "80361a84 bl 0x802fa6d0",
+      "bank1_word": "0xebfe630b",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_init",
+      "offset": "0x3c",
+      "bank0_instruction": "8036cecc bl 0x80234b4c",
+      "bank1_word": "0xebfb1f1f",
+      "bank0_target": "0x80234b4c",
+      "bank1_target": "0x8023474c",
+      "matching_symbols": [
+        "mutex_init"
+      ]
+    },
+    {
+      "function": "uvm_page_init",
+      "offset": "0x4c",
+      "bank0_instruction": "8036cedc bl 0x80234b4c",
+      "bank1_word": "0xebfb1f1b",
+      "bank0_target": "0x80234b4c",
+      "bank1_target": "0x8023474c",
+      "matching_symbols": [
+        "mutex_init"
+      ]
+    },
+    {
+      "function": "uvm_page_init",
+      "offset": "0x170",
+      "bank0_instruction": "8036d000 bl 0x804c3ba8",
+      "bank1_word": "0xeb055ac9",
+      "bank0_target": "0x804c3ba8",
+      "bank1_target": "0x804c3728",
+      "matching_symbols": [
+        "__aeabi_memset",
+        "memset"
+      ]
+    },
+    {
+      "function": "uvm_page_init",
+      "offset": "0x308",
+      "bank0_instruction": "8036d198 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3546",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "offset": "0x154",
+      "bank0_instruction": "8036b6b0 bl 0x804ca780",
+      "bank1_word": "0xeb057c13",
+      "bank0_target": "0x804ca780",
+      "bank1_target": "0x804ca300",
+      "matching_symbols": [
+        "memcpy"
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "offset": "0x1d8",
+      "bank0_instruction": "8036b734 bl 0x804ca780",
+      "bank1_word": "0xeb057bf2",
+      "bank0_target": "0x804ca780",
+      "bank1_target": "0x804ca300",
+      "matching_symbols": [
+        "memcpy"
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "offset": "0x25c",
+      "bank0_instruction": "8036b7b8 bl 0x804ca780",
+      "bank1_word": "0xeb057bd1",
+      "bank0_target": "0x804ca780",
+      "bank1_target": "0x804ca300",
+      "matching_symbols": [
+        "memcpy"
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "offset": "0x27c",
+      "bank0_instruction": "8036b7d8 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3bb6",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physget",
+      "offset": "0x284",
+      "bank0_instruction": "8036b7e0 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3bb4",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x15c",
+      "bank0_instruction": "8036bd74 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3a4f",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x164",
+      "bank0_instruction": "8036bd7c bl 0x802fa2b8",
+      "bank1_word": "0xebfe3947",
+      "bank0_target": "0x802fa2b8",
+      "bank1_target": "0x802f9e9c",
+      "matching_symbols": [
+        "printf"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x188",
+      "bank0_instruction": "8036bda0 bl 0x802fa2b8",
+      "bank1_word": "0xebfe393e",
+      "bank0_target": "0x802fa2b8",
+      "bank1_target": "0x802f9e9c",
+      "matching_symbols": [
+        "printf"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x198",
+      "bank0_instruction": "8036bdb0 b 0x802fa2b8",
+      "bank1_word": "0xeafe393a",
+      "bank0_target": "0x802fa2b8",
+      "bank1_target": "0x802f9e9c",
+      "matching_symbols": [
+        "printf"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x1b4",
+      "bank0_instruction": "8036bdcc bl 0x802fa6d0",
+      "bank1_word": "0xebfe3a39",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x1c0",
+      "bank0_instruction": "8036bdd8 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3a36",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_page_physload",
+      "offset": "0x1c8",
+      "bank0_instruction": "8036bde0 bl 0x802fa6d0",
+      "bank1_word": "0xebfe3a34",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0xb8",
+      "bank0_instruction": "8036bec8 bl 0x802b6c28",
+      "bank1_word": "0xebfd2b52",
+      "bank0_target": "0x802b6c28",
+      "bank1_target": "0x802b6814",
+      "matching_symbols": [
+        "pmap_kenter_pa"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0xcc",
+      "bank0_instruction": "8036bedc bl 0x802b41d0",
+      "bank1_word": "0xebfd20b7",
+      "bank0_target": "0x802b41d0",
+      "bank1_target": "0x802b3dbc",
+      "matching_symbols": [
+        "pmap_update"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0xe0",
+      "bank0_instruction": "8036bef0 bl 0x802fa6d0",
+      "bank1_word": "0xebfe39f0",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0xf4",
+      "bank0_instruction": "8036bf04 bl 0x802b2f48",
+      "bank1_word": "0xebfd1c0b",
+      "bank0_target": "0x802b2f48",
+      "bank1_target": "0x802b2b34",
+      "matching_symbols": [
+        "pmap_virtual_space"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0x130",
+      "bank0_instruction": "8036bf40 bl 0x802b8c08",
+      "bank1_word": "0xebfd332c",
+      "bank0_target": "0x802b8c08",
+      "bank1_target": "0x802b87f4",
+      "matching_symbols": [
+        "pmap_growkernel"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0x144",
+      "bank0_instruction": "8036bf54 bl 0x802fa6d0",
+      "bank1_word": "0xebfe39d7",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_pageboot_alloc",
+      "offset": "0x14c",
+      "bank0_instruction": "8036bf5c bl 0x802fa6d0",
+      "bank1_word": "0xebfe39d5",
+      "bank0_target": "0x802fa6d0",
+      "bank1_target": "0x802fa2b4",
+      "matching_symbols": [
+        "panic"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x34",
+      "bank0_instruction": "8036ca2c bl 0x804c9298",
+      "bank1_word": "0xeb0571fa",
+      "bank0_target": "0x804c9298",
+      "bank1_target": "0x804c8e18",
+      "matching_symbols": [
+        "rb_tree_remove_node"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0xfc",
+      "bank0_instruction": "8036caf4 bl 0x804c9298",
+      "bank1_word": "0xeb0571c8",
+      "bank0_target": "0x804c9298",
+      "bank1_target": "0x804c8e18",
+      "matching_symbols": [
+        "rb_tree_remove_node"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x1c4",
+      "bank0_instruction": "8036cbbc bl 0x802348e8",
+      "bank1_word": "0xebfb1f4a",
+      "bank0_target": "0x802348e8",
+      "bank1_target": "0x802344e8",
+      "matching_symbols": [
+        "mutex_spin_enter",
+        "mutex_vector_enter"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x294",
+      "bank0_instruction": "8036cc8c b 0x80234a44",
+      "bank1_word": "0xeafb1f6d",
+      "bank0_target": "0x80234a44",
+      "bank1_target": "0x80234644",
+      "matching_symbols": [
+        "mutex_spin_exit",
+        "mutex_vector_exit"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x2ac",
+      "bank0_instruction": "8036cca4 bl 0x804c8de4",
+      "bank1_word": "0xeb05702f",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x2f0",
+      "bank0_instruction": "8036cce8 bl 0x80246984",
+      "bank1_word": "0xebfb6726",
+      "bank0_target": "0x80246984",
+      "bank1_target": "0x80246584",
+      "matching_symbols": [
+        "wakeup"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x314",
+      "bank0_instruction": "8036cd0c bl 0x804c8de4",
+      "bank1_word": "0xeb057015",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x334",
+      "bank0_instruction": "8036cd2c bl 0x804c8de4",
+      "bank1_word": "0xeb05700d",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x350",
+      "bank0_instruction": "8036cd48 bl 0x804c8de4",
+      "bank1_word": "0xeb057006",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x368",
+      "bank0_instruction": "8036cd60 bl 0x804c8de4",
+      "bank1_word": "0xeb057000",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x378",
+      "bank0_instruction": "8036cd70 bl 0x804c8de4",
+      "bank1_word": "0xeb056ffc",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x384",
+      "bank0_instruction": "8036cd7c bl 0x804c8de4",
+      "bank1_word": "0xeb056ff9",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    },
+    {
+      "function": "uvm_pagefree",
+      "offset": "0x3a0",
+      "bank0_instruction": "8036cd98 bl 0x804c8de4",
+      "bank1_word": "0xeb056ff2",
+      "bank0_target": "0x804c8de4",
+      "bank1_target": "0x804c8964",
+      "matching_symbols": [
+        "_atomic_dec_32",
+        "_atomic_dec_ptr",
+        "_atomic_dec_uint",
+        "_atomic_dec_ulong",
+        "atomic_dec_32",
+        "atomic_dec_ptr",
+        "atomic_dec_uint",
+        "atomic_dec_ulong"
+      ]
+    }
+  ]
+}
