@@ -299,3 +299,33 @@ memory-string-differences.txt under boot-bank0/.
 This supports similarity across banks. Instruction/data boundaries and
 referenced implementations have not been exhaustively compared, so this
 is not a claim of whole-function behavioral equivalence.
+
+## Validated cross-bank reference differences
+
+The ten reviewed memory/startup helpers have matching symbol sizes.
+Across their symbol-bounded byte ranges, the 70 differing four-byte words
+are accounted for as follows:
+
+| Difference category | Count | Verified evidence |
+| --- | ---: | --- |
+| Direct branches | 50 | Bank0 instruction listings confirm branches; bank1 retains branch type and condition and resolves to matching target symbol names |
+| String pointers | 17 | Corresponding PC-relative word loads reference identical bounded, NUL-terminated ASCII strings |
+| Other symbol pointers | 3 | Corresponding PC-relative word loads reference matching named symbols |
+
+The three other symbol references are:
+- uvm_pageboot_alloc +0x160: kernel_pmap_ptr.
+- uvm_pagefree +0x3c8: uvm_vnodeops.
+- uvm_pagefree +0x3cc: aobj_pager.
+
+Machine-readable evidence:
+- reports/memory-branch-reference-check.json
+- reports/memory-string-reference-check.json
+- reports/memory-symbol-reference-check.json
+
+These checks explain the observed differing words as corresponding
+references. They do not prove whole-function behavioral equivalence:
+callee implementations, pointed-to objects, unchanged address words,
+runtime state, and reachability may still matter.
+
+This completes the bounded comparison of these ten helpers. The complete
+boot-memory lifecycle and actual reuse of temporary-table pages remain open.

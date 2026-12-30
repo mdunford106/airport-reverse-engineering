@@ -132,13 +132,11 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Verified three symbol-address differences through corresponding PC-relative loads and matching target symbol names.
+Completed and documented the bounded comparison of ten memory helpers: 70 differing words comprise 50 branch references, 17 identical-string references, and three named-symbol references.
 
-Evidence: `offline-analysis/reports/memory-symbol-reference-check.json`.
+See BOOT-MEMORY.md, 'Validated cross-bank reference differences', and the three memory-*-reference-check.json reports. This is not proof of whole-function equivalence or actual old-table reuse.
 
-The reviewed differences now comprise 50 branch references, 17 matching-string references, and three symbol-address references. Target contents, callee behavior, and reachability are not proved equivalent.
+Next recommended investigation: reconstruct the page-metadata allocation-size formula in uvm_page_init using the existing exports and literal 0x7d8c42b3. Build a conditional model only after verifying the arithmetic; do not assume installed RAM or cache-color count.
 
-Next: consolidate the bounded cross-bank result in BOOT-MEMORY.md and choose the next research objective. Last confirmed pushed checkpoint before this step: c88145b.
-
-This script commits and attempts to push; confirm delivery from Git output. No post-push edits are made.
+Last confirmed pushed checkpoint before this step: 30cc4cd. This script commits and attempts to push its documentation update. Confirm delivery from Git output; no post-push edits are made.
 <!-- CURRENT-STEP:END -->
