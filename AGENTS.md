@@ -132,19 +132,18 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Recorded page-metadata sizing data flow in BOOT-MEMORY.md.
-On the positive-segment path, P sums segment end-minus-start values.
-The request is 80*N + 32*C; C comes from uvmexp+0x1c, with zero
-replaced by one. Preserve the separate no-segment branch.
+Verified allocation rounding and the mapping-loop page count from
+uvm_pageboot_alloc assembly. Under aligned-cursor, no-overflow, successful
+execution conditions, metadata mapping pages equal ceil((80*N+32*C)/4096).
+Possible allocations inside pmap_growkernel remain uncounted.
 
-Evidence: offline-analysis/reports/page-metadata-dataflow-review.json.
-This includes the initialization prefix and full existing
-uvm_pageboot_alloc assembly listing.
+Corrected prior wording: zero segment count branches to 0x8036d194;
+the subsequent signed-LE bypass applies to a negative count.
 
-Next: review uvm_pageboot_alloc rounding, its physical-page getter loop,
-and whether the rounded request determines the number of pages consumed.
-Keep runtime RAM, C, and temporary-table reuse conditional.
+Evidence: offline-analysis/reports/pageboot-rounding-review.json.
+Next: confirm the zero-count target from the saved window, then inspect
+pmap_growkernel (call target 0x802b8c08) and establish whether this metadata
+allocation can trigger it. Keep RAM size, C, and physical reuse conditional.
 
-This checkpoint is prepared for commit and push to Develop.
-Confirm publication using Git output.
+Prepared for commit and push; Git output confirms publication.
 <!-- CURRENT-STEP:END -->

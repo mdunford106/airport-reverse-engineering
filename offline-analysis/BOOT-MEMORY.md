@@ -344,9 +344,28 @@ The value `C` comes from `uvmexp+0x1c`; zero is replaced with one.
 The request to `uvm_pageboot_alloc` is `80*N + 32*C` bytes, subject to
 32-bit arithmetic. The subsequent code prepares `allocation_base + 32*C`.
 
-The no-segment branch bypasses the multiplier and must be treated
-separately. This finding does not establish C's runtime value, allocator
+A zero segment count branches to `0x8036d194` before the multiplier.
+The subsequent signed-LE bypass applies to a negative count, since zero
+has already branched away. This finding does not establish C's runtime value, allocator
 rounding, actual physical-page consumption, or temporary-table page reuse.
 
 Evidence and the allocation-helper listing are saved in
 `reports/page-metadata-dataflow-review.json`.
+
+## Bootstrap allocation rounding and mapping-page count
+
+`uvm_pageboot_alloc` aligns its initial virtual-space bounds, then rounds
+a byte request B upward with `(B + 4095) & ~4095`. These are 32-bit
+operations; the mathematical rounding interpretation requires no overflow.
+
+For an aligned cursor and successful execution, its mapping loop obtains
+one physical page per 4096 bytes of rounded request. Thus the metadata
+request conditionally accounts for `ceil((80*N + 32*C)/4096)` mapping
+pages. The helper advances the cursor by the rounded request.
+
+This does not count possible allocations inside `pmap_growkernel`, which
+is called when the requested end exceeds `uvm_maxkaddr`. It also does not
+establish which physical pages are selected or whether temporary-table
+pages are reused.
+
+Evidence: `reports/pageboot-rounding-review.json`.
