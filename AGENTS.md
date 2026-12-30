@@ -132,13 +132,11 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Research checkpoint prepared for this local commit.
+Verified all 17 string-pointer differences are referenced by PC-relative word loads present in the bank0 instruction listings and identical at corresponding bank1 offsets. Pointed-to strings match.
 
-Includes physical-memory registration, early allocation/free-list behavior, virtual reservations, CPU-set migration, console/event helpers, and cross-bank screening. All 17 candidate string-pointer pairs reference identical text; broader equivalence is unproven.
+Evidence: `offline-analysis/reports/memory-string-reference-check.json`.
 
-Findings: `offline-analysis/BOOT-MEMORY.md`; evidence: `offline-analysis/boot-bank0/`.
+This verifies literal-reference correspondence, not reachability or whole-function equivalence. Next: validate the candidate branch relocations against existing instruction listings.
 
-Next: confirm the commit result, then push only when authorized. Use `git log -1` and `git status` to establish current Git state. This script does not push. Last previously confirmed pushed commit: 5efb988.
-
-Research remaining: validate relocation candidates against instruction/data boundaries, or build a bounded conditional bootstrap-allocation model. Installed RAM and actual reuse of temporary-table pages remain unproven.
+This step is being committed and pushed by the accompanying script. Check Git output/status to confirm delivery; do not infer push success from this note. No post-push file edits are made.
 <!-- CURRENT-STEP:END -->
