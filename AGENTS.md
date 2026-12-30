@@ -132,17 +132,19 @@ This file has not yet been committed or pushed.
 <!-- CURRENT-STEP:BEGIN -->
 ## Latest step
 
-Confirmed the zero-segment target calls panic at 0x8036d198.
-Saved an independent word-by-word inspection of pmap_growkernel at
-0x802b8c08, including candidate calls and PC-relative literal values.
+Inspected pmap_growkernel's entry and growth loop: it returns when the
+requested end is already covered, otherwise advances coverage in 1 MiB
+steps while checking table structures.
 
-Evidence: offline-analysis/reports/pmap-growkernel-inspection.json.
-Literal pools may decode as instructions; this is inspection evidence,
-not a validated control-flow graph or allocation count.
+Saved allocation decision windows around all three early physical-page
+getter calls and the later allocator paths.
+Evidence: offline-analysis/reports/pmap-growkernel-allocation-windows.json.
 
-Next: review pmap_growkernel's branches and allocation helpers, then
-relate its threshold to the metadata allocation's virtual end.
-Runtime RAM, C, and temporary-table page reuse remain conditional.
+Next: trace the flag and alignment tests in these windows to distinguish
+early versus later allocation, and determine when each extra page is
+needed. Then relate the growth threshold to metadata allocation.
+Do not count three pages merely because three call sites exist.
+RAM size, C, and temporary-table reuse remain conditional.
 
 Prepared for commit and push; Git output confirms publication.
 <!-- CURRENT-STEP:END -->
